@@ -1,0 +1,68 @@
+﻿@page
+@model DeveloperGroup.Pages.OrderModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Developer Group | الحجز</title>
+</head>
+<body>
+    <partial name="_TopNav" />
+
+    <div class="dg-wrapper" style="max-width: 650px;">
+        <div class="section-head">
+            <span class="tag">Booking</span>
+            <h1>تسجيل وحجز الدورات</h1>
+            <p>اختر الدورة التدريبية من القائمة وسجل بياناتك</p>
+        </div>
+
+        <div style="background:#fff; padding:35px; border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,0.06); border:1px solid #e2e8f0;">
+            @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+            {
+                <div style="background:#dcfce7; color:#166534; padding:16px; border-radius:10px; margin-bottom:22px; text-align:center; font-weight:800;">
+                    @Model.SuccessMessage
+                </div>
+            }
+
+            <form method="post">
+                <div style="margin-bottom:20px;">
+                    <label style="display:block; margin-bottom:8px; font-weight:800; color:#0b1f3a;">الاسم بالكامل:</label>
+                    <input type="text" asp-for="CustomerName" placeholder="أدخل اسمك الثلاثي" required style="width:100%; padding:13px; border:1px solid #cbd5e1; border-radius:10px; font-size:1rem;" />
+                </div>
+
+                <div style="margin-bottom:20px;">
+                    <label style="display:block; margin-bottom:8px; font-weight:800; color:#0b1f3a;">رقم الهاتف (واتساب):</label>
+                    <input type="tel" asp-for="PhoneNumber" placeholder="01xxxxxxxxx" required style="width:100%; padding:13px; border:1px solid #cbd5e1; border-radius:10px; font-size:1rem;" />
+                </div>
+
+                <div style="margin-bottom:25px;">
+                    <label style="display:block; margin-bottom:8px; font-weight:800; color:#0b1f3a;">اختر الدورة المطلوبة:</label>
+                    <select asp-for="SelectedItem" required style="width:100%; padding:13px; border:1px solid #cbd5e1; border-radius:10px; font-size:1rem; background:#fff;">
+                        <option value="">-- اختر الدورة من القائمة --</option>
+                        @foreach (var opt in Model.CourseOptions)
+                        {
+                            <option value="@opt">@opt</option>
+                        }
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-dg btn-accent" style="width:100%; font-size:1.1rem; padding:14px;">تأكيد الحجز ✓</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="page-stepper">
+        <a href="/Courses" class="btn-dg btn-navy">→ السابق: الدورات</a>
+        <a href="/Index" class="btn-dg btn-accent">الرئيسية 🏠</a>
+    </div>
+
+    <footer class="dg-footer">
+        <p>© 2026 Developer Group - جميع الحقوق محفوظة</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,57 @@
+﻿@page
+@model DeveloperGroup.Pages.MarketingModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Developer Group | دورات التسويق والمبيعات</title>
+</head>
+<body>
+    <partial name="_TopNav" />
+
+    <div class="dg-wrapper">
+        <div class="section-head">
+            <span class="tag">Marketing & Sales Academy</span>
+            <h1>دورات تعلم التسويق والمبيعات الاحترافية</h1>
+            <p>اكتسب مهارات التسويق الرقمي وفنون التفاوض وإدارة المبيعات لزيادة الأرباح وبناء مسار مهني ناجح</p>
+        </div>
+
+        <div class="cards-grid">
+            @foreach (var item in Model.MarketingCourses)
+            {
+                <div class="pro-card">
+                    <div>
+                        <img src="@item.ImageUrl" alt="@item.CourseName" class="card-img" />
+                        <div class="card-top">
+                            <span style="font-size: 1.7rem;">📈</span>
+                            <span class="ms-badge" style="background-color: #059669;">@item.Category | @item.Duration</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>@item.CourseName</h3>
+                            <p>@item.Description</p>
+                        </div>
+                    </div>
+                    <div class="card-bottom">
+                        <span class="price-tag">@item.Price.ToString("N0") ج.م</span>
+                        <a href="/Order?item=@Uri.EscapeDataString("دورة: " + item.CourseName)" class="btn-dg btn-accent">احجز الدورة ←</a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="page-stepper">
+        <a href="/Courses" class="btn-dg btn-navy">→ السابق: برامج مايكروسوفت و ICDL</a>
+        <a href="/Order" class="btn-dg btn-accent">التالي: صفحة تسجيل وحجز الدورات ←</a>
+    </div>
+
+    <footer class="dg-footer">
+        <p>© 2026 Developer Group - أكاديمية التدريب والتأهيل لسوق العمل</p>
+    </footer>
+</body>
+</html>

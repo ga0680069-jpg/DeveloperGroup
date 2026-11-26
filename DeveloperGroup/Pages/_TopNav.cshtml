@@ -1,0 +1,260 @@
+﻿<style>
+    @@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+
+    :root {
+        --primary: #0b1f3a;
+        --secondary: #154360;
+        --accent: #f39c12;
+        --bg-light: #f0f4f8;
+        --white: #ffffff;
+        --text-dark: #1e293b;
+        --text-muted: #64748b;
+        --border-color: #e2e8f0;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+        background-color: var(--bg-light);
+        color: var(--text-dark);
+        line-height: 1.7;
+    }
+
+    .dg-navbar {
+        background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+        color: var(--white);
+        padding: 16px 6%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.18);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .dg-brand {
+        font-size: 1.7rem;
+        font-weight: 900;
+        color: var(--white);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+        .dg-brand span {
+            color: var(--accent);
+        }
+
+    .dg-menu {
+        list-style: none;
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+        .dg-menu a {
+            color: #f8fafc;
+            text-decoration: none;
+            font-weight: 700;
+            padding: 8px 18px;
+            border-radius: 8px;
+            transition: all 0.25s ease;
+            font-size: 1rem;
+        }
+
+            .dg-menu a:hover {
+                background-color: rgba(255,255,255,0.12);
+                color: var(--accent);
+            }
+
+    .btn-dg {
+        padding: 11px 22px;
+        border-radius: 10px;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        border: none;
+        font-size: 0.98rem;
+        transition: all 0.25s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .btn-accent {
+        background: linear-gradient(135deg, var(--accent) 0%, #e67e22 100%);
+        color: var(--white);
+        box-shadow: 0 4px 12px rgba(243, 156, 18, 0.3);
+    }
+
+        .btn-accent:hover {
+            transform: translateY(-2px);
+        }
+
+    .btn-navy {
+        background-color: var(--primary);
+        color: var(--white);
+    }
+
+        .btn-navy:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+    .dg-wrapper {
+        max-width: 1220px;
+        margin: 45px auto;
+        padding: 0 5%;
+    }
+
+    .section-head {
+        text-align: center;
+        margin-bottom: 45px;
+    }
+
+        .section-head .tag {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 5px 16px;
+            border-radius: 50px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .section-head h1 {
+            color: var(--primary);
+            font-size: 2.3rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .section-head p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+    .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+        gap: 28px;
+    }
+
+    .pro-card {
+        background: var(--white);
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.04);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+        .pro-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 35px rgba(11, 31, 58, 0.12);
+        }
+
+    .card-img {
+        width: 100%;
+        height: 190px;
+        object-fit: cover;
+        display: block;
+        background-color: #e2e8f0;
+    }
+
+    .card-top {
+        padding: 18px 22px;
+        background: linear-gradient(135deg, #f8fafc 0%, #eef2f6 100%);
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .ms-badge {
+        padding: 5px 12px;
+        border-radius: 8px;
+        font-weight: 800;
+        font-size: 0.82rem;
+        color: #fff;
+    }
+
+    .card-content {
+        padding: 22px;
+        flex-grow: 1;
+    }
+
+        .card-content h3 {
+            color: var(--primary);
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .card-content p {
+            color: var(--text-muted);
+            font-size: 0.94rem;
+        }
+
+    .card-bottom {
+        padding: 16px 22px;
+        background: #fafbfc;
+        border-top: 1px solid var(--border-color);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .price-tag {
+        font-size: 1.25rem;
+        font-weight: 900;
+        color: var(--secondary);
+    }
+
+    .page-stepper {
+        max-width: 1220px;
+        margin: 50px auto 20px;
+        padding: 20px 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        border-top: 2px dashed #cbd5e1;
+    }
+
+    .dg-footer {
+        background-color: var(--primary);
+        color: #cbd5e1;
+        text-align: center;
+        padding: 28px 20px;
+        margin-top: 40px;
+    }
+</style>
+
+<header class="dg-navbar">
+    <a href="/Index" class="dg-brand">🚀 Developer <span>Group</span></a>
+    <nav>
+        <ul class="dg-menu">
+            <li><a href="/Index">الرئيسية</a></li>
+            <li><a href="/Courses">الدورات</a></li>
+            <li><a href="/Order">الحجز</a></li>
+        </ul>
+    </nav>
+</header>

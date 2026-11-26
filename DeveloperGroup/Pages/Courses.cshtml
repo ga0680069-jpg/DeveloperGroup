@@ -1,0 +1,100 @@
+﻿@page
+@model DeveloperGroup.Pages.CoursesModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Developer Group | الدورات</title>
+</head>
+<body>
+    <partial name="_TopNav" />
+
+    <div class="dg-wrapper">
+        <div class="section-head">
+            <span class="tag">Microsoft Office, ICDL & Marketing</span>
+            <h1>الدورات التدريبية المعتمدة</h1>
+            <p>برامج مايكروسوفت و ICDL ودورات التسويق والمبيعات في مكان واحد</p>
+        </div>
+
+        <div class="cards-grid">
+            @foreach (var c in Model.CoursesList)
+            {
+                string badgeColor = "#0f2c59";
+                string icon = "💻";
+                string tagText = "دورة تدريبية";
+                string desc = "تدريب عملي شامل مع تطبيقات عملية.";
+                string imgUrl = "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=700&q=80";
+
+                if (c.CourseName.Contains("Word", StringComparison.OrdinalIgnoreCase))
+                {
+                    badgeColor = "#185abd"; icon = "📘"; tagText = "Microsoft Word";
+                    desc = "إعداد وتنسيق المستندات والتقارير الاحترافية، الجداول، الفهارس، ودمج المراسلات.";
+                    imgUrl = "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=700&q=80";
+                }
+                else if (c.CourseName.Contains("Excel", StringComparison.OrdinalIgnoreCase))
+                {
+                    badgeColor = "#107c41"; icon = "📊"; tagText = "Microsoft Excel";
+                    desc = "احتراف الجداول الحسابية، المعادلات والدوال المتقدمة، تحليل البيانات، والرسوم البيانية.";
+                    imgUrl = "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80";
+                }
+                else if (c.CourseName.Contains("PowerPoint", StringComparison.OrdinalIgnoreCase))
+                {
+                    badgeColor = "#c43e1c"; icon = "📽️"; tagText = "Microsoft PowerPoint";
+                    desc = "تصميم العروض التقديمية التفاعلية الجذابة باستخدام الحركات الاحترافية والإنفوجرافيك.";
+                    imgUrl = "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=700&q=80";
+                }
+                else if (c.CourseName.Contains("Access", StringComparison.OrdinalIgnoreCase))
+                {
+                    badgeColor = "#a4373a"; icon = "🗄️"; tagText = "Microsoft Access";
+                    desc = "بناء وتصميم قواعد البيانات العلائقية، الجداول، الاستعلامات، النماذج، والتقارير الإدارية.";
+                    imgUrl = "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=700&q=80";
+                }
+                else if (c.CourseName.Contains("Outlook", StringComparison.OrdinalIgnoreCase) || c.CourseName.Contains("Windows", StringComparison.OrdinalIgnoreCase))
+                {
+                    badgeColor = "#0078d4"; icon = "📧"; tagText = "Windows & Outlook";
+                    desc = "إدارة البريد الإلكتروني والمواعيد باحترافية، وتنظيم الملفات والتعامل الآمن مع الإنترنت.";
+                    imgUrl = "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=80";
+                }
+                else if (c.CourseName.Contains("التسويق") || c.CourseName.Contains("البيع") || c.CourseName.Contains("العملاء"))
+                {
+                    badgeColor = "#059669"; icon = "📈"; tagText = "التسويق والمبيعات";
+                    desc = "تطوير مهارات التسويق الرقمي، إدارة الحملات الإعلانية، التفاوض، وإقناع العملاء.";
+                    imgUrl = "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80";
+                }
+
+                <div class="pro-card">
+                    <div>
+                        <img src="@imgUrl" alt="@c.CourseName" class="card-img" />
+                        <div class="card-top">
+                            <span style="font-size: 1.7rem;">@icon</span>
+                            <span class="ms-badge" style="background-color: @badgeColor;">@tagText | @c.Duration</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>@c.CourseName</h3>
+                            <p>@desc</p>
+                        </div>
+                    </div>
+                    <div class="card-bottom">
+                        <span class="price-tag">@c.Price.ToString("N0") ج.م</span>
+                        <a href="/Order?item=@Uri.EscapeDataString(c.CourseName)" class="btn-dg btn-accent">احجز الدورة ←</a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="page-stepper">
+        <a href="/Index" class="btn-dg btn-navy">→ السابق: الرئيسية</a>
+        <a href="/Order" class="btn-dg btn-accent">التالي: الحجز ←</a>
+    </div>
+
+    <footer class="dg-footer">
+        <p>© 2026 Developer Group - جميع الحقوق محفوظة</p>
+    </footer>
+</body>
+</html>
